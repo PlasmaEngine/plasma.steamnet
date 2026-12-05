@@ -1,0 +1,55 @@
+// plasma.steamnet — a Steam network driver for plasma.networking.
+//
+// The AUTHORED manifest, kept in source next to the plugin. It declares identity, compatibility,
+// what to load and what to ship. Component hashes and sizes are NOT here: the packaging step
+// computes those and emits them into the published manifest that ships inside the .plpkg.
+//
+// Field reference and validation rules: Docs/PluginPackageManagerPlan.html §05.
+
+PackageInfo
+{
+	// ---- identity -------------------------------------------------------------
+	string %Id{"plasma.steamnet"}
+	string %Version{"1.0.0"}
+	string %Publisher{"PlasmaTechnology"}
+	string %License{"MIT"}
+	string %Homepage{"https://plasmagameengine.com"}
+
+	// ---- compatibility --------------------------------------------------------
+	// Must equal plSdkVersion::GetAbiTag() of the engine these binaries were built
+	// against. The build configuration is part of it - a Development and a Shipping
+	// build do not share a binary interface.
+	string %MinEngineVersion{"0.13.0"}
+	string %MaxEngineVersion{"0.13.0"}
+	string %AbiTag{"win64-msvc19-0.13.0-abi7-dev"}
+
+	// ---- presentation ---------------------------------------------------------
+	string %DisplayName{"Steam Network Driver"}
+	string %Category{"Networking"}
+	string %Description{"A 'Steam' network driver for Networking, on Steam Networking Sockets: connections to a Steam user over Steam Datagram Relay (steam:<SteamID64>) or straight to an IP address (ip:port), with real connect and disconnect events, reliable and unreliable channels and live ping.
+
+Select it with the network config's Driver property, Networking.SetDriverType('Steam') in scripts, or the Networking.Driver CVar (-Networking.Driver Steam on the command line). A host listens over relay and on its IP port at once, and a platform lobby advertises it as steam:<SteamID64>:<port>.
+
+Steamworks is started by the Steam package, which must be enabled and set up (AppId in RuntimeConfigs/PlatformServices.ddl). The Steamworks SDK is not redistributed: STEAM_SDK_PATH must name it to build, and steam_api64.dll must sit beside the game to run."}
+	string %Icon{"Branding/SteamNetIcon.png"}
+	string %Banner{"Branding/SteamNetBanner.png"}
+
+	// ---- binaries -------------------------------------------------------------
+	// Runtime only. PackageDependencies names steam_api64.dll, which the developer provides.
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plSteamNetPlugin"}
+	string %PackageDependencies{"steam_api64"}
+
+	// ---- dependencies ---------------------------------------------------------
+	// plSteamNetPlugin links plNetworkPlugin (the driver registry arrived in 1.6) and relies on plasma.steam to start
+	// Steamworks.
+	Requires { string %Id{"plasma.networking"} string %Range{"^1.6"} }
+	Requires { string %Id{"plasma.steam"} string %Range{"^1.3"} }
+
+	// ---- components -----------------------------------------------------------
+	Component { string %Name{"manifest"} string %Platform{"any"} }
+	Component { string %Name{"runtime-win64"} string %Platform{"win64"} }
+	Component { string %Name{"icon"} string %Platform{"any"} }
+	Component { string %Name{"banner"} string %Platform{"any"} }
+}

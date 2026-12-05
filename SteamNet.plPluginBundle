@@ -1,0 +1,22 @@
+// for a description of the options see:
+// Code/EditorPlugins/Assets/EditorPluginAssets/Assets.plPluginBundle
+
+PluginInfo
+{
+	string %DisplayName{"Steam Network Driver"}
+	string %Category{"Networking"}
+	// The declared support window, not the binary-compatibility gate - that is the package's AbiTag.
+	string %MinEngineVersion{"0.13.0"}
+	string %MaxEngineVersion{"0.13.0"}
+	string %Icon{"SteamNetIcon.png"}
+	string %Banner{"SteamNetBanner.png"}
+	string %Description{"Adds the 'Steam' network driver: Steam Networking Sockets connections over Steam Datagram Relay or direct IP. Needs the Networking and Steam plugins."}
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plSteamNetPlugin"}
+	string %PackageDependencies{"steam_api64"}
+	string %RequiredPlugins{"NetworkPlugin", "Steam"}
+	string %ExclusiveFeatures{}
+	string %EnabledInTemplates{}
+	string %PlasmaBuildTargetName{"SteamNetPlugin"}
+}
